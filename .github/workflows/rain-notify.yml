@@ -1,0 +1,36 @@
+# 毎日（日本時間 21:00 ごろ）に rain-line-tool を実行し、
+# 明日の雨予報なら Discord（Incoming Webhook）に通知します。
+# Secrets に Webhook URL・緯度・経度を設定してください。
+
+name: Rain notify (tomorrow weather)
+
+on:
+  # 手動実行（Actions タブから「Run workflow」）
+  workflow_dispatch: {}
+
+  schedule:
+    # GitHub Actions の cron は UTC。21:00 JST = 12:00 UTC
+    - cron: "0 12 * * *"
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run weather check and Discord notify
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          WEATHER_LAT: ${{ secrets.WEATHER_LAT }}
+          WEATHER_LON: ${{ secrets.WEATHER_LON }}
+        run: node weather.js

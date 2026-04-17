@@ -1,0 +1,24 @@
+{
+  "name": "rain-line-tool",
+  "version": "1.0.0",
+  "description": "明日の雨を Open-Meteo で判定し、必要なら Discord に通知する個人用ツール",
+  "private": true,
+  "main": "weather.js",
+  "scripts": {
+    "start": "node weather.js",
+    "weather": "node weather.js",
+    "test:notify": "node weather.js",
+    "dry-run": "cross-env DRY_RUN=true node weather.js",
+    "dry-run:notify": "cross-env FORCE_NOTIFY=true DRY_RUN=true node weather.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.3"
+  },
+  "license": "UNLICENSED"
+}
